@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NestWorth AI — Architectural Property Valuation</title>
+  <title>NestWorth AI — Property Valuation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
@@ -14,19 +14,8 @@
       theme: {
         extend: {
           fontFamily: {
-            serif: ['Fraunces', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace']
-          },
-          colors: {
-            paper: '#F6F4EF',
-            sand: '#EFECE5',
-            hairline: '#E4DFD5',
-            ink: '#18181B',
-            muted: '#57534E',
-            forest: '#1B5E4A',
-            terracotta: '#C2593F',
-            ochre: '#B45309'
           }
         }
       }
@@ -34,447 +23,429 @@
   </script>
   <style>
     body {
-      background-color: #F6F4EF;
-      color: #18181B;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FAFAFA;
+      color: #0A0A0A;
+      font-family: 'Inter', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    .editorial-card {
-      background: #FFFFFF;
-      border: 1px solid #E4DFD5;
-      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
-    }
-    .blueprint-bg {
-      background-color: #FFFFFF;
-      background-image: radial-gradient(#D8D2C7 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    .tab-btn {
-      position: relative;
-      color: #57534E;
-      transition: color 0.18s ease;
+    .surface {
+      background: #FFFFFF;
+      border: 1px solid #E5E5E5;
     }
-    .tab-btn:hover { color: #18181B; }
-    .tab-btn.active {
-      color: #1B5E4A;
-      font-weight: 600;
-    }
-    .tab-btn.active::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: -13px;
-      height: 2px;
-      background-color: #1B5E4A;
-    }
-    .pill-btn {
-      border: 1px solid #E4DFD5;
-      background: #FAF9F6;
-      color: #44403C;
+    .nav-btn {
+      color: #737373;
       transition: all 0.15s ease;
     }
-    .pill-btn:hover { border-color: #A8A29E; color: #18181B; }
-    .pill-btn.active {
-      background: #1B5E4A;
-      border-color: #1B5E4A;
+    .nav-btn:hover { color: #0A0A0A; }
+    .nav-btn.active {
+      background: #0A0A0A;
+      color: #FFFFFF;
+    }
+    .subtab-btn {
+      color: #737373;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .subtab-btn:hover { color: #0A0A0A; }
+    .subtab-btn.active {
+      color: #0A0A0A;
+      border-bottom-color: #0A0A0A;
+      font-weight: 600;
+    }
+    .pill {
+      border: 1px solid #E5E5E5;
+      background: #FFFFFF;
+      color: #525252;
+      transition: all 0.12s ease;
+    }
+    .pill:hover { border-color: #A3A3A3; color: #0A0A0A; }
+    .pill.active {
+      background: #0A0A0A;
+      border-color: #0A0A0A;
       color: #FFFFFF;
       font-weight: 600;
     }
+    .mode-btn { color: #737373; transition: all 0.15s ease; }
+    .mode-btn.active { background: #FFFFFF; color: #0A0A0A; box-shadow: 0 1px 2px rgba(0,0,0,0.08); font-weight: 600; }
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
-      background: #E4DFD5;
+      background: #E5E5E5;
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      background: #1B5E4A;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 1px 4px rgba(24, 24, 27, 0.25);
+      background: #0A0A0A;
       cursor: pointer;
     }
-    .fade-in { animation: fadeIn 0.24s ease-out; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-    .shimmer {
-      background: linear-gradient(90deg, #EFECE5 25%, #F8F6F2 50%, #EFECE5 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Editorial Masthead -->
-  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur border-b border-hairline">
-    <div class="max-w-7xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-forest text-white flex items-center justify-center font-serif font-bold text-lg tracking-tight">N</div>
-        <div>
-          <h1 class="font-serif text-xl font-semibold tracking-tight text-ink leading-none">
-            NestWorth <span class="text-forest italic">AI</span>
-          </h1>
-          <p class="text-[11px] uppercase tracking-[0.14em] text-muted mt-0.5">Pune Residential Appraisal Desk</p>
-        </div>
+  <!-- Minimal Single-Row Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-neutral-200">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-md bg-neutral-950 text-white flex items-center justify-center font-bold text-sm">N</div>
+        <span class="font-semibold tracking-tight text-neutral-950 text-[15px]">NestWorth <span class="text-neutral-400 font-normal">AI</span></span>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-6 text-sm">
-        <button data-tab="studio" class="tab-btn active py-1">Valuation Studio</button>
-        <button data-tab="insights" class="tab-btn py-1">Market Insights</button>
-        <button data-tab="lab" class="tab-btn py-1">AI Model Lab</button>
-        <button data-tab="saved" class="tab-btn py-1">Saved (<span id="savedCount" class="font-mono text-xs">0</span>)</button>
+      <nav class="flex items-center gap-1 bg-neutral-100 p-1 rounded-lg text-xs font-medium">
+        <button data-tab="studio" class="nav-btn active px-3 py-1.5 rounded-md">Appraise</button>
+        <button data-tab="insights" class="nav-btn px-3 py-1.5 rounded-md">Market</button>
+        <button data-tab="lab" class="nav-btn px-3 py-1.5 rounded-md">Model Lab</button>
+        <button data-tab="saved" class="nav-btn px-3 py-1.5 rounded-md">Saved (<span id="savedCount" class="font-mono">0</span>)</button>
       </nav>
-    </div>
 
-    <!-- Subtle Locality Rate Strip -->
-    <div class="bg-sand/80 border-t border-hairline py-1.5 px-5 overflow-x-auto">
-      <div id="rateTicker" class="max-w-7xl mx-auto flex items-center gap-6 text-xs text-muted whitespace-nowrap">
-        <span class="font-semibold uppercase tracking-wider text-[10px] text-forest">Median Rates</span>
-        <span>Loading Pune market index...</span>
+      <!-- Buyer / Seller Mode Switch -->
+      <div class="hidden sm:flex items-center bg-neutral-100 p-0.5 rounded-lg text-[11px]">
+        <button id="modeBuyer" onclick="setMode('buyer')" class="mode-btn active px-2.5 py-1 rounded-md">Buyer</button>
+        <button id="modeSeller" onclick="setMode('seller')" class="mode-btn px-2.5 py-1 rounded-md">Seller</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl w-full mx-auto px-5 py-7 flex-1">
+  <main class="max-w-5xl w-full mx-auto px-5 py-8 flex-1">
 
-    <!-- ==================== TAB 1: VALUATION STUDIO ==================== -->
-    <section id="tab-studio" class="tab-panel fade-in grid grid-cols-1 lg:grid-cols-12 gap-7">
+    <!-- ==================== TAB 1: APPRAISE (ZERO SIDEBAR) ==================== -->
+    <section id="tab-studio" class="tab-panel fade-in space-y-6">
 
-      <!-- Left Specification Column -->
-      <div class="lg:col-span-4 editorial-card rounded-xl p-6 h-fit">
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-hairline">
-          <div>
-            <h2 class="font-serif text-lg font-semibold text-ink">Property Brief</h2>
-            <p class="text-xs text-muted">Configure specifications for instant appraisal</p>
-          </div>
-          <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-sand text-muted border border-hairline">97 Areas</span>
-        </div>
+      <!-- Airbnb-Style Top Horizontal Appraisal Bar -->
+      <form id="valuationForm" class="surface rounded-2xl p-2 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 items-center divide-y md:divide-y-0 md:divide-x divide-neutral-200">
 
-        <!-- Quick Demo Presets -->
-        <div class="mb-5">
-          <p class="text-[11px] uppercase tracking-wider text-muted font-semibold mb-2">Quick Presets</p>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="applyPreset('starter')" class="text-xs py-1.5 px-2 rounded-lg bg-sand hover:bg-hairline/70 text-ink font-medium transition">2 BHK Starter</button>
-            <button type="button" onclick="applyPreset('family')" class="text-xs py-1.5 px-2 rounded-lg bg-sand hover:bg-hairline/70 text-ink font-medium transition">3 BHK Baner</button>
-            <button type="button" onclick="applyPreset('luxury')" class="text-xs py-1.5 px-2 rounded-lg bg-sand hover:bg-hairline/70 text-ink font-medium transition">4 BHK Luxury</button>
-          </div>
-        </div>
-
-        <form id="valuationForm" class="space-y-4">
-
-          <!-- Custom Searchable Locality Dropdown -->
-          <div class="relative" id="localityWrapper">
-            <label class="block text-xs font-semibold text-ink mb-1.5">Locality / Neighborhood</label>
-            <input id="site_location" type="text" autocomplete="off" required placeholder="Search 97 Pune localities..."
-              class="w-full px-3.5 py-2.5 rounded-lg bg-paper/60 border border-hairline text-sm text-ink focus:outline-none focus:border-forest focus:bg-white transition" />
+          <!-- 1. Locality Search -->
+          <div class="md:col-span-4 px-3.5 py-2 relative" id="localityWrapper">
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-neutral-400">Locality</label>
+            <input id="site_location" type="text" autocomplete="off" required placeholder="Search Pune area..."
+              class="w-full bg-transparent text-sm font-medium text-neutral-950 focus:outline-none mt-0.5 placeholder:text-neutral-400" />
             <div id="localityDropdown"
-              class="hidden absolute left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-white border border-hairline rounded-lg shadow-lg z-40 divide-y divide-hairline/60">
+              class="hidden absolute left-0 right-0 top-full mt-2 max-h-64 overflow-y-auto bg-white border border-neutral-200 rounded-xl shadow-xl z-50 divide-y divide-neutral-100">
             </div>
           </div>
 
-          <!-- Area Type -->
-          <div>
-            <label class="block text-xs font-semibold text-ink mb-1.5">Area Classification</label>
-            <select id="area_type" required
-              class="w-full px-3.5 py-2.5 rounded-lg bg-paper/60 border border-hairline text-sm text-ink focus:outline-none focus:border-forest focus:bg-white transition"></select>
-          </div>
-
-          <!-- Interactive Area Slider + Live Conversion Readout -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-semibold text-ink">Total Area (sq. ft.)</label>
-              <input id="total_sqft" type="number" min="300" max="10000" step="10" value="1250" required
-                class="w-24 text-right font-mono text-sm font-semibold px-2 py-1 rounded bg-paper/80 border border-hairline text-ink focus:outline-none focus:border-forest" />
-            </div>
-            <input id="sqftSlider" type="range" min="300" max="4500" step="10" value="1250" class="w-full" />
-            <div id="areaHelper" class="flex justify-between text-[11px] font-mono text-muted mt-1.5">
-              <span>≈ 116.1 sq.m.</span>
-              <span>Est. Carpet: ~1,042 sq.ft.</span>
+          <!-- 2. Area (sq.ft.) -->
+          <div class="md:col-span-3 px-3.5 py-2 relative" id="areaWrapper">
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-neutral-400">Total Area (sq.ft.)</label>
+            <div class="flex items-center justify-between mt-0.5">
+              <input id="total_sqft" type="number" min="300" max="15000" step="10" value="1250" required
+                class="w-24 bg-transparent font-mono text-sm font-semibold text-neutral-950 focus:outline-none" />
+              <span id="areaMiniHint" class="font-mono text-[11px] text-neutral-400">116 m²</span>
             </div>
           </div>
 
-          <!-- Tactile Segmented Pills: BHK, Bath, Balcony -->
-          <div class="space-y-3 pt-1">
-            <div>
-              <label class="block text-xs font-semibold text-ink mb-1.5">Bedrooms (BHK)</label>
-              <div id="bhkPills" class="grid grid-cols-5 gap-1.5"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
+          <!-- 3. Specs & Asking Price Popover Trigger -->
+          <div class="md:col-span-3 px-3.5 py-2 relative" id="specsWrapper">
+            <button type="button" id="specsTrigger" class="w-full text-left focus:outline-none">
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-neutral-400">Specs &amp; Asking</span>
+              <span id="specsSummary" class="block text-sm font-medium text-neutral-950 truncate mt-0.5">3 BHK · 3 Bath · ₹95L</span>
+            </button>
+
+            <!-- Clean Popover for BHK, Bath, Balcony, Area Type, Asking Price -->
+            <div id="specsPopover"
+              class="hidden absolute left-0 md:right-0 md:left-auto top-full mt-2 w-80 bg-white border border-neutral-200 rounded-2xl shadow-xl p-5 z-50 space-y-4">
               <div>
-                <label class="block text-xs font-semibold text-ink mb-1.5">Bathrooms</label>
-                <div id="bathPills" class="grid grid-cols-4 gap-1"></div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="font-medium text-neutral-700">Area Slider</span>
+                  <span id="carpetHint" class="font-mono text-[11px] text-neutral-400">~1,042 ft² carpet</span>
+                </div>
+                <input id="sqftSlider" type="range" min="300" max="4500" step="10" value="1250" class="w-full" />
               </div>
+
               <div>
-                <label class="block text-xs font-semibold text-ink mb-1.5">Balconies</label>
-                <div id="balconyPills" class="grid grid-cols-4 gap-1"></div>
+                <label class="block text-xs font-medium text-neutral-700 mb-1.5">Bedrooms (BHK)</label>
+                <div id="bhkPills" class="grid grid-cols-5 gap-1.5"></div>
               </div>
-            </div>
-          </div>
 
-          <!-- Optional Asking Price -->
-          <div>
-            <label class="block text-xs font-semibold text-ink mb-1.5">Seller Asking Price <span class="font-normal text-muted">(Optional, ₹ Lakhs)</span></label>
-            <input id="asking_price" type="number" min="1" step="0.5" placeholder="e.g., 95"
-              class="w-full px-3.5 py-2 rounded-lg bg-paper/60 border border-hairline font-mono text-sm text-ink focus:outline-none focus:border-forest focus:bg-white transition" />
-          </div>
-
-          <!-- Maharashtra Cost Toggles -->
-          <div class="pt-3 border-t border-hairline space-y-2.5 text-xs">
-            <p class="text-[11px] uppercase tracking-wider font-semibold text-muted">Maharashtra Statutory Options</p>
-            <div class="grid grid-cols-2 gap-2">
-              <select id="jurisdiction" class="px-2.5 py-2 rounded-lg bg-paper/60 border border-hairline text-xs text-ink">
-                <option value="7">PMC / PCMC (7%)</option>
-                <option value="4">Gram Panchayat (4%)</option>
-              </select>
-              <select id="parking" class="px-2.5 py-2 rounded-lg bg-paper/60 border border-hairline text-xs text-ink">
-                <option value="0">No Parking (+₹0L)</option>
-                <option value="3" selected>Covered (+₹3L)</option>
-                <option value="1.5">Open (+₹1.5L)</option>
-              </select>
-            </div>
-            <label class="flex items-center gap-2 cursor-pointer text-ink">
-              <input id="womanBuyer" type="checkbox" class="accent-[#1B5E4A] w-3.5 h-3.5 rounded" />
-              <span>Woman Buyer Concession <span class="font-mono text-muted">(-1% Stamp)</span></span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer text-ink">
-              <input id="underConstruction" type="checkbox" class="accent-[#1B5E4A] w-3.5 h-3.5 rounded" />
-              <span>Under-Construction <span class="font-mono text-muted">(+5% GST)</span></span>
-            </label>
-          </div>
-
-          <button type="submit" id="predictBtn"
-            class="w-full py-3 rounded-lg bg-forest hover:bg-[#144939] text-white font-semibold text-sm tracking-wide transition">
-            Generate AI Appraisal
-          </button>
-        </form>
-      </div>
-
-      <!-- Right Appraisal & Analytics Column -->
-      <div class="lg:col-span-8 space-y-6">
-
-        <!-- Guardrail Warnings -->
-        <div id="warningsBox" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 text-xs text-amber-900"></div>
-
-        <!-- Hero Appraisal Card (with subtle architectural blueprint dot grid) -->
-        <div id="heroCard" class="editorial-card blueprint-bg rounded-xl p-7">
-          <div class="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.14em] font-semibold text-forest">Estimated Fair Market Value</p>
-              <div class="flex flex-wrap items-baseline gap-4 mt-1.5">
-                <h2 id="predPrice" class="font-serif text-5xl font-bold text-ink tabular-nums tracking-tight">₹ --</h2>
-                <span id="predPps" class="font-mono text-sm font-semibold px-2.5 py-1 rounded bg-paper border border-hairline text-ink tabular-nums">-- / sq.ft.</span>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-neutral-700 mb-1.5">Bathrooms</label>
+                  <div id="bathPills" class="grid grid-cols-4 gap-1"></div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-neutral-700 mb-1.5">Balconies</label>
+                  <div id="balconyPills" class="grid grid-cols-4 gap-1"></div>
+                </div>
               </div>
-              <p id="predRange" class="font-mono text-xs text-muted mt-2">Typical Range: --</p>
-            </div>
 
-            <div class="flex flex-col items-end gap-2">
-              <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-paper border border-hairline text-muted">
-                Gradient Boosting · R² 0.857
-              </span>
-              <button id="saveBtn" type="button" onclick="saveCurrentValuation()" disabled
-                class="text-xs font-medium px-3.5 py-1.5 rounded-lg bg-white hover:bg-sand disabled:opacity-40 text-ink border border-hairline transition">
-                + Bookmark Appraisal
+              <div>
+                <label class="block text-xs font-medium text-neutral-700 mb-1">Area Type</label>
+                <select id="area_type" class="w-full px-2.5 py-2 rounded-lg border border-neutral-200 text-xs text-neutral-900 bg-neutral-50"></select>
+              </div>
+
+              <div id="askingFieldWrap">
+                <label class="block text-xs font-medium text-neutral-700 mb-1">Seller Asking Price (Optional, ₹ Lakhs)</label>
+                <input id="asking_price" type="number" min="1" step="0.5" placeholder="Leave blank to skip"
+                  class="w-full px-3 py-2 rounded-lg border border-neutral-200 font-mono text-xs text-neutral-950 bg-neutral-50 focus:bg-white focus:outline-none focus:border-neutral-950" />
+              </div>
+
+              <button type="button" onclick="closeSpecsAndRun()"
+                class="w-full py-2 rounded-lg bg-neutral-950 text-white text-xs font-medium hover:bg-neutral-800 transition">
+                Apply &amp; Update
               </button>
             </div>
           </div>
 
-          <!-- Visual Deal Advisor Spectrum Bar -->
-          <div id="dealSpectrumWrap" class="hidden mt-6 pt-5 border-t border-hairline">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div class="flex items-center gap-2">
-                <span id="dealBadge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded"></span>
-                <span id="dealVerdict" class="text-xs text-ink font-medium"></span>
-              </div>
-              <span id="dealAskingLabel" class="font-mono text-xs text-muted"></span>
+          <!-- 4. Primary CTA -->
+          <div class="md:col-span-2 p-1.5 md:pl-3">
+            <button type="submit" id="predictBtn"
+              class="w-full py-2.5 px-4 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium transition">
+              Appraise
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Subtle 1-Click Presets Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 px-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span>Quick try:</span>
+          <button type="button" onclick="applyPreset('starter')" class="hover:text-neutral-950 underline underline-offset-4 decoration-neutral-300">Wagholi 2 BHK</button>
+          <span>·</span>
+          <button type="button" onclick="applyPreset('family')" class="hover:text-neutral-950 underline underline-offset-4 decoration-neutral-300">Baner 3 BHK</button>
+          <span>·</span>
+          <button type="button" onclick="applyPreset('luxury')" class="hover:text-neutral-950 underline underline-offset-4 decoration-neutral-300">Koregaon Park 4 BHK</button>
+        </div>
+        <span class="font-mono text-[11px] text-neutral-400">97 Pune localities · Gradient Boosting (R² 0.857)</span>
+      </div>
+
+      <!-- Guardrail Warning Banner -->
+      <div id="warningsBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-900"></div>
+
+      <!-- Spacious Hero Valuation Card -->
+      <div class="surface rounded-2xl p-7 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+          <div>
+            <p id="heroLabel" class="text-xs font-medium uppercase tracking-wider text-neutral-400">Estimated Fair Market Value</p>
+            <div class="flex flex-wrap items-baseline gap-3.5 mt-2">
+              <h1 id="predPrice" class="text-5xl sm:text-6xl font-bold tracking-tight text-neutral-950 tabular-nums">₹ --</h1>
+              <span id="predPps" class="font-mono text-sm font-medium text-neutral-500 tabular-nums">-- / sq.ft.</span>
             </div>
-            <div class="relative h-2.5 rounded-full overflow-hidden flex bg-sand border border-hairline">
-              <div class="w-1/3 bg-emerald-600/80"></div>
-              <div class="w-1/3 bg-stone-400/50"></div>
-              <div class="w-1/3 bg-terracotta/85"></div>
-            </div>
-            <div class="relative h-4 mt-1">
-              <div id="dealMarker" class="absolute -top-4 -translate-x-1/2 transition-all duration-500 flex flex-col items-center">
-                <div class="w-3.5 h-3.5 rounded-full bg-ink border-2 border-white shadow"></div>
-              </div>
-              <div class="flex justify-between text-[10px] font-mono uppercase tracking-wider text-muted pt-0.5">
-                <span>Undervalued</span>
-                <span>Fair Zone</span>
-                <span>Overpriced</span>
-              </div>
-            </div>
+            <p id="predRange" class="font-mono text-xs text-neutral-400 mt-2.5">Typical Range: --</p>
+          </div>
+
+          <div class="flex items-center gap-2 self-start">
+            <button id="saveBtn" type="button" onclick="saveCurrentValuation()" disabled
+              class="text-xs font-medium px-3.5 py-2 rounded-lg border border-neutral-200 hover:border-neutral-400 disabled:opacity-40 text-neutral-800 transition">
+              + Save
+            </button>
           </div>
         </div>
 
-        <!-- SHAP + All-In Cost Row -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Deal Advisor Spectrum Bar (Buyer Mode only, when Asking Price is entered) -->
+        <div id="dealSpectrumWrap" class="hidden mt-7 pt-6 border-t border-neutral-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span id="dealBadge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full"></span>
+              <span id="dealVerdict" class="text-sm text-neutral-700"></span>
+            </div>
+            <span id="dealAskingLabel" class="font-mono text-xs text-neutral-500"></span>
+          </div>
+          <div class="relative h-2 rounded-full bg-neutral-100 overflow-hidden flex">
+            <div class="w-1/3 bg-emerald-500/80"></div>
+            <div class="w-1/3 bg-neutral-300"></div>
+            <div class="w-1/3 bg-rose-500/80"></div>
+          </div>
+          <div class="relative h-4 mt-1">
+            <div id="dealMarker" class="absolute -top-3.5 -translate-x-1/2 transition-all duration-500">
+              <div class="w-3.5 h-3.5 rounded-full bg-neutral-950 border-2 border-white shadow"></div>
+            </div>
+            <div class="flex justify-between text-[10px] font-mono uppercase tracking-wider text-neutral-400 pt-1">
+              <span>Undervalued</span>
+              <span>Fair Zone</span>
+              <span>Overpriced</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-          <!-- Explainable AI (SHAP) -->
-          <div class="editorial-card rounded-xl p-5">
-            <div class="flex items-center justify-between mb-3">
+      <!-- Progressive Disclosure: 3-Tab Deep-Dive Workspace (1 Panel Visible at a Time) -->
+      <div class="surface rounded-2xl overflow-hidden">
+        <div class="flex items-center gap-6 px-6 border-b border-neutral-200 text-xs sm:text-sm overflow-x-auto">
+          <button data-subtab="shap" class="subtab-btn active py-3.5 whitespace-nowrap">Why this price? (SHAP)</button>
+          <button data-subtab="cost" id="costSubtabBtn" class="subtab-btn py-3.5 whitespace-nowrap">True Cost &amp; EMI</button>
+          <button data-subtab="comps" class="subtab-btn py-3.5 whitespace-nowrap">5 Comparable Sales</button>
+        </div>
+
+        <!-- Subtab 1: SHAP Explainability -->
+        <div id="subtab-shap" class="subtab-panel p-6 sm:p-7 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <p class="text-xs text-neutral-500">Monetary impact of each property feature compared to the Pune baseline.</p>
+            <span id="shapBase" class="font-mono text-xs text-neutral-500">Base: --</span>
+          </div>
+          <div class="h-64">
+            <canvas id="shapChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Subtab 2: True Cost & EMI (Tax Toggles Live Right Here!) -->
+        <div id="subtab-cost" class="subtab-panel hidden p-6 sm:p-7 fade-in">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-7">
+            <!-- Left: Maharashtra Statutory Controls -->
+            <div class="md:col-span-5 space-y-4 text-xs">
+              <p class="font-semibold text-neutral-900">Maharashtra Cost Settings</p>
               <div>
-                <h3 class="font-serif text-base font-semibold text-ink">Price Attribution (SHAP)</h3>
-                <p class="text-[11px] text-muted">How each feature shifted the base value</p>
+                <label class="block text-neutral-500 mb-1">Jurisdiction</label>
+                <select id="jurisdiction" class="w-full px-3 py-2 rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-900">
+                  <option value="7">PMC / PCMC Municipal (7% Stamp)</option>
+                  <option value="4">Gram Panchayat (4% Stamp)</option>
+                </select>
               </div>
-              <span id="shapBase" class="font-mono text-[11px] text-muted">Base: --</span>
+              <div>
+                <label class="block text-neutral-500 mb-1">Parking Add-on</label>
+                <select id="parking" class="w-full px-3 py-2 rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-900">
+                  <option value="0">None (+₹0 L)</option>
+                  <option value="3" selected>Covered Parking (+₹3.0 L)</option>
+                  <option value="1.5">Open Parking (+₹1.5 L)</option>
+                </select>
+              </div>
+              <label class="flex items-center gap-2.5 cursor-pointer text-neutral-800 pt-1">
+                <input id="womanBuyer" type="checkbox" class="accent-neutral-950 w-4 h-4 rounded" />
+                <span>Woman Buyer Concession <span class="font-mono text-neutral-400">(-1% Stamp)</span></span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer text-neutral-800">
+                <input id="underConstruction" type="checkbox" class="accent-neutral-950 w-4 h-4 rounded" />
+                <span>Under-Construction Property <span class="font-mono text-neutral-400">(+5% GST)</span></span>
+              </label>
             </div>
-            <div class="h-56">
-              <canvas id="shapChart"></canvas>
-            </div>
-          </div>
 
-          <!-- Maharashtra All-In Cost + Animated Stacked Bar -->
-          <div class="editorial-card rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <div>
-                  <h3 class="font-serif text-base font-semibold text-ink">True Cost to Acquire</h3>
-                  <p class="text-[11px] text-muted">Maharashtra stamp duty, registration & GST</p>
+            <!-- Right: Stacked Bar + Line Items + EMI -->
+            <div class="md:col-span-7 flex flex-col justify-between">
+              <div>
+                <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-neutral-100 mb-5">
+                  <div id="barBase" class="bg-neutral-900 transition-all duration-500" style="width: 88%"></div>
+                  <div id="barStamp" class="bg-emerald-600 transition-all duration-500" style="width: 6%"></div>
+                  <div id="barReg" class="bg-neutral-500 transition-all duration-500" style="width: 1%"></div>
+                  <div id="barGst" class="bg-rose-500 transition-all duration-500" style="width: 0%"></div>
+                  <div id="barPark" class="bg-neutral-300 transition-all duration-500" style="width: 5%"></div>
                 </div>
+                <div id="costBreakdown" class="space-y-2.5 text-xs text-neutral-600"></div>
               </div>
-
-              <!-- Animated Stacked Cost Share Bar -->
-              <div id="costBar" class="h-2.5 w-full rounded-full overflow-hidden flex bg-sand mb-4">
-                <div id="barBase" class="bg-forest transition-all duration-500" style="width: 88%" title="Base Valuation"></div>
-                <div id="barStamp" class="bg-terracotta transition-all duration-500" style="width: 6%" title="Stamp Duty"></div>
-                <div id="barReg" class="bg-ochre transition-all duration-500" style="width: 1%" title="Registration"></div>
-                <div id="barGst" class="bg-stone-500 transition-all duration-500" style="width: 0%" title="GST"></div>
-                <div id="barPark" class="bg-stone-300 transition-all duration-500" style="width: 5%" title="Parking"></div>
-              </div>
-
-              <div id="costBreakdown" class="space-y-2 text-xs text-muted">
-                <p>Run an appraisal to calculate all-in purchase costs.</p>
-              </div>
+              <div id="emiBox" class="hidden mt-5 p-4 rounded-xl bg-neutral-50 border border-neutral-200 text-xs"></div>
             </div>
-            <div id="emiBox" class="hidden mt-4 pt-3 border-t border-hairline text-xs bg-paper/70 -mx-5 -mb-5 px-5 py-3.5 rounded-b-xl"></div>
           </div>
         </div>
 
-        <!-- Top 5 k-NN Comparable Homes -->
-        <div class="editorial-card rounded-xl p-5">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h3 class="font-serif text-base font-semibold text-ink">Comparable Historical Sales</h3>
-              <p class="text-[11px] text-muted">Top 5 closest matches via k-Nearest Neighbors in feature space</p>
-            </div>
-          </div>
+        <!-- Subtab 3: Top 5 k-NN Comparable Sales -->
+        <div id="subtab-comps" class="subtab-panel hidden p-6 sm:p-7 fade-in">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="text-[11px] uppercase tracking-wider text-muted border-b border-hairline">
+              <thead class="text-[11px] uppercase tracking-wider text-neutral-400 border-b border-neutral-200">
                 <tr>
-                  <th class="py-2 pr-3 font-semibold">Locality</th>
-                  <th class="py-2 pr-3 font-semibold">Config</th>
-                  <th class="py-2 pr-3 font-semibold">Area</th>
-                  <th class="py-2 pr-3 font-semibold">Actual Sale</th>
-                  <th class="py-2 pr-3 font-semibold">Rate</th>
-                  <th class="py-2 text-right font-semibold">Match</th>
+                  <th class="py-2.5 pr-4 font-medium">Locality</th>
+                  <th class="py-2.5 pr-4 font-medium">Config</th>
+                  <th class="py-2.5 pr-4 font-medium">Area</th>
+                  <th class="py-2.5 pr-4 font-medium">Actual Sale</th>
+                  <th class="py-2.5 pr-4 font-medium">Rate</th>
+                  <th class="py-2.5 text-right font-medium">Match</th>
                 </tr>
               </thead>
-              <tbody id="comparablesBody" class="divide-y divide-hairline/60 text-ink">
-                <tr><td colspan="6" class="py-5 text-center text-muted">Submit a property brief to retrieve comparable sales.</td></tr>
-              </tbody>
+              <tbody id="comparablesBody" class="divide-y divide-neutral-100 text-neutral-800"></tbody>
             </table>
           </div>
         </div>
-
       </div>
+
     </section>
 
     <!-- ==================== TAB 2: MARKET INSIGHTS ==================== -->
     <section id="tab-insights" class="tab-panel hidden fade-in space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="editorial-card rounded-xl p-5">
-          <h3 class="font-serif text-base font-semibold text-ink mb-3">Average Price by BHK Configuration</h3>
-          <div class="h-64"><canvas id="bhkChart"></canvas></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="surface rounded-2xl p-6">
+          <h3 class="text-sm font-semibold text-neutral-950 mb-4">Average Price by BHK</h3>
+          <div class="h-60"><canvas id="bhkChart"></canvas></div>
         </div>
-        <div class="editorial-card rounded-xl p-5">
-          <h3 class="font-serif text-base font-semibold text-ink mb-3">Average Rate (₹/sq.ft.) by Area Type</h3>
-          <div class="h-64"><canvas id="areaChart"></canvas></div>
+        <div class="surface rounded-2xl p-6">
+          <h3 class="text-sm font-semibold text-neutral-950 mb-4">Average Rate (₹/sq.ft.) by Area Type</h3>
+          <div class="h-60"><canvas id="areaChart"></canvas></div>
         </div>
       </div>
 
-      <div class="editorial-card rounded-xl p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="surface rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
-            <h3 class="font-serif text-lg font-semibold text-ink">Pune Locality Index</h3>
-            <p class="text-xs text-muted">All 97 localities segmented into Affordable, Mid-Segment, and Luxury tiers</p>
+            <h3 class="text-base font-semibold text-neutral-950">Pune Locality Index</h3>
+            <p class="text-xs text-neutral-500">97 localities grouped by median ₹/sq.ft.</p>
           </div>
           <div class="flex gap-1.5 text-xs">
-            <button onclick="filterTier('All')" class="tier-btn px-3 py-1.5 rounded-lg bg-forest text-white font-semibold">All</button>
-            <button onclick="filterTier('Affordable')" class="tier-btn px-3 py-1.5 rounded-lg bg-sand text-ink">Affordable</button>
-            <button onclick="filterTier('Mid-Segment')" class="tier-btn px-3 py-1.5 rounded-lg bg-sand text-ink">Mid-Segment</button>
-            <button onclick="filterTier('Luxury')" class="tier-btn px-3 py-1.5 rounded-lg bg-sand text-ink">Luxury</button>
+            <button onclick="filterTier('All')" class="tier-btn px-3 py-1.5 rounded-lg bg-neutral-950 text-white font-medium">All</button>
+            <button onclick="filterTier('Affordable')" class="tier-btn px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-700">Affordable</button>
+            <button onclick="filterTier('Mid-Segment')" class="tier-btn px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-700">Mid-Segment</button>
+            <button onclick="filterTier('Luxury')" class="tier-btn px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-700">Luxury</button>
           </div>
         </div>
         <div class="overflow-x-auto max-h-96 overflow-y-auto">
           <table class="w-full text-left text-xs">
-            <thead class="text-[11px] uppercase tracking-wider text-muted border-b border-hairline sticky top-0 bg-white">
+            <thead class="text-[11px] uppercase tracking-wider text-neutral-400 border-b border-neutral-200 sticky top-0 bg-white">
               <tr>
-                <th class="py-2.5 pr-3">Locality</th>
-                <th class="py-2.5 pr-3">Segment</th>
-                <th class="py-2.5 pr-3">Listings</th>
-                <th class="py-2.5 pr-3">Median Price</th>
+                <th class="py-2.5 pr-4">Locality</th>
+                <th class="py-2.5 pr-4">Segment</th>
+                <th class="py-2.5 pr-4">Listings</th>
+                <th class="py-2.5 pr-4">Median Price</th>
                 <th class="py-2.5 text-right">Median ₹/sq.ft.</th>
               </tr>
             </thead>
-            <tbody id="localitiesBody" class="divide-y divide-hairline/60 text-ink"></tbody>
+            <tbody id="localitiesBody" class="divide-y divide-neutral-100 text-neutral-800"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <!-- ==================== TAB 3: AI MODEL LAB ==================== -->
-    <section id="tab-lab" class="tab-panel hidden fade-in space-y-6">
-      <div class="editorial-card rounded-xl p-6">
-        <h2 class="font-serif text-xl font-semibold text-ink mb-1">Verified 80/20 Train–Test Benchmarks</h2>
-        <p class="text-xs text-muted mb-5">Four regression architectures evaluated on 7,541 cleaned Pune housing records using identical OneHotEncoder + StandardScaler preprocessing.</p>
-        <div class="overflow-x-auto mb-6">
+    <section id="tab-lab" class="tab-panel hidden fade-in">
+      <div class="surface rounded-2xl p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 class="text-lg font-semibold text-neutral-950">Model Benchmarks (80/20 Split)</h2>
+          <p class="text-xs text-neutral-500 mt-1">Four regressors evaluated on 7,541 cleaned Pune housing records with identical preprocessing.</p>
+        </div>
+        <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
-            <thead class="text-[11px] uppercase tracking-wider text-muted border-b border-hairline">
+            <thead class="text-[11px] uppercase tracking-wider text-neutral-400 border-b border-neutral-200">
               <tr>
-                <th class="py-2.5 pr-3">Model Algorithm</th>
-                <th class="py-2.5 pr-3">Test R² Score</th>
-                <th class="py-2.5 pr-3">MAE (₹ Lakhs)</th>
-                <th class="py-2.5 pr-3">RMSE (₹ Lakhs)</th>
-                <th class="py-2.5 text-right">Status</th>
+                <th class="py-2.5 pr-4">Algorithm</th>
+                <th class="py-2.5 pr-4">Test R²</th>
+                <th class="py-2.5 pr-4">MAE</th>
+                <th class="py-2.5 pr-4">RMSE</th>
+                <th class="py-2.5 text-right">Role</th>
               </tr>
             </thead>
-            <tbody id="metricsBody" class="divide-y divide-hairline/60 text-ink"></tbody>
+            <tbody id="metricsBody" class="divide-y divide-neutral-100 text-neutral-800"></tbody>
           </table>
         </div>
-        <div class="h-64"><canvas id="metricsChart"></canvas></div>
+        <div class="h-60"><canvas id="metricsChart"></canvas></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: SAVED VALUATIONS ==================== -->
+    <!-- ==================== TAB 4: SAVED ==================== -->
     <section id="tab-saved" class="tab-panel hidden fade-in">
-      <div class="editorial-card rounded-xl p-6">
-        <div class="flex items-center justify-between mb-4 pb-3 border-b border-hairline">
+      <div class="surface rounded-2xl p-6 sm:p-8">
+        <div class="flex items-center justify-between pb-4 mb-5 border-b border-neutral-100">
           <div>
-            <h2 class="font-serif text-xl font-semibold text-ink">Bookmarked Appraisals</h2>
-            <p class="text-xs text-muted">Stored locally in your browser for side-by-side comparison</p>
+            <h2 class="text-lg font-semibold text-neutral-950">Saved Appraisals</h2>
+            <p class="text-xs text-neutral-500">Stored locally in your browser</p>
           </div>
-          <button onclick="clearSaved()" class="text-xs font-medium text-terracotta hover:underline">Clear All</button>
+          <button onclick="clearSaved()" class="text-xs text-rose-600 hover:underline">Clear all</button>
         </div>
-        <div id="savedList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs"></div>
+        <div id="savedList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs"></div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-hairline py-4 px-5 text-center text-[11px] text-muted bg-paper">
-    NestWorth AI · Indicative ML planning estimate trained on 7,541 Pune residential records (not an official bank or IGR Ready Reckoner valuation).
+  <footer class="py-6 px-5 text-center text-[11px] text-neutral-400">
+    NestWorth AI · Indicative ML planning estimate (7,541 Pune records) — not an official bank or IGR Ready Reckoner valuation.
   </footer>
 
   <script src="/static/app.js"></script>
